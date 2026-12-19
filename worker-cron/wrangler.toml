@@ -1,0 +1,8 @@
+name = "bazaarban-pro-cron"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+# No [triggers]: the free Workers plan allows only 5 cron triggers per account.
+# An outside pinger (cron-job.org, free) opens this Worker's URL every 15 minutes instead.
+[vars]
+GH_REPO = "alirezahasheminezhad/Bazaarban-Pro"
+# Secret (not stored here):  wrangler secret put GH_DISPATCH_TOKEN

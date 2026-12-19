@@ -1,0 +1,63 @@
+name: Update Bazaarban Pro prices
+
+on:
+  workflow_dispatch: # optional faster trigger: Cloudflare Worker hit by cron-job.org
+  schedule:
+    - cron: '*/15 * * * *' # GitHub's own schedule (can be delayed a few minutes)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bazaarban-pro-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Restore previous data from the data branch
+        run: |
+          git fetch --depth=1 origin data 2>/dev/null && git show FETCH_HEAD:data.json > data.json || echo "no data branch yet"
+          git show FETCH_HEAD:fx_history.json > "$RUNNER_TEMP/fxh" 2>/dev/null && cp "$RUNNER_TEMP/fxh" fx_history.json || echo "no fx history yet"
+      - name: NCDEX turmeric/pepper futures + dollar quote
+        run: python fetch_prices.py
+      - name: Dollar/toman sources (dollar, tether, dirham, bitcoin)
+        continue-on-error: true
+        run: python fx_prices.py
+        env:
+          NABZESH_API_KEY: ${{ secrets.NABZESH_API_KEY }} # optional
+      - name: World spice sources (IPC, Spices Board, Agmarknet via Cloudflare Worker, ARM, Govi)
+        continue-on-error: true
+        run: python world_prices.py
+        env:
+          AGMARKNET_WORKER_URL: ${{ vars.AGMARKNET_WORKER_URL }} # a public URL, not a secret; the data.gov.in key is a Worker secret
+      - name: Build site.json
+        run: python build_site_data.py
+      - name: Publish to the data branch (single commit)
+        run: |
+          d=$(mktemp -d)
+          cp data.json site.json "$d/"
+          [ -f fx_history.json ] && cp fx_history.json "$d/" || true
+          cd "$d"
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Prices $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data

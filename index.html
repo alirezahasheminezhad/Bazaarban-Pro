@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازار بان پرو — قیمت ادویه</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#231f1a;--mut:#7a6f62;--ac:#b45309;--ln:#e6ddd0;--ok:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#201b16;--tx:#f1ebe2;--mut:#a89c8c;--ac:#f59e0b;--ln:#352e26;--ok:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 Vazirmatn,Tahoma,system-ui,sans-serif;padding:env(safe-area-inset-top) 12px 24px}
+main{max-width:980px;margin:0 auto}h1{font-size:22px;margin:18px 0 2px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.rate{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.rate b{font-size:28px;color:var(--ac)}.parts{color:var(--mut);font-size:12px}.parts .x{color:var(--bad);text-decoration:line-through}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:14px 0}.tabs button{border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--ln);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:12px}tr:last-child td{border-bottom:0}
+.k{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.warn{margin:14px 0;color:var(--mut);font-size:12px}h2{font-size:15px;margin:20px 0 6px}.stale{color:var(--bad)}
+.lc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin-top:18px}.lc h2{margin-top:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.ctl label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.ctl input,.ctl select,.cs input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:4px 8px;width:110px}.ctl select{width:auto}
+.cs{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:13px}.cs .u{color:var(--mut);font-size:11px}.wb{background:#b4530922;border:1px solid var(--ac);border-radius:8px;padding:6px 10px;font-size:12px;margin:8px 0}
+</style>
+</head>
+<body><main>
+<h1>بازار بان پرو</h1>
+<p class="sub">قیمت ادویه برای واردات به ایران — فقط دلار و تومان · <span id="upd">در حال بارگذاری…</span></p>
+<div class="rate"><div>نرخ دلار (برآورد بازار بان)<br><b class="num" id="rate">—</b> <span>تومان</span></div><div class="parts" id="parts"></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="tw"><table><thead><tr><th>ادویه</th><th>منبع</th><th>نوع</th><th>بازار / گرید</th><th>دلار / تن</th><th>تومان / کیلو</th><th>تاریخ</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>منابع با ارز محلی (بدون تبدیل)</h2>
+<div class="tw"><table><thead><tr><th>ادویه</th><th>منبع</th><th>بازار</th><th>قیمت</th><th>تاریخ</th></tr></thead><tbody id="native"></tbody></table></div>
+<div class="lc" id="lc" hidden><h2>بهای تمام‌شده در ایران (حدودی)</h2>
+<div class="wb" id="lnote"></div>
+<div class="ctl"><label>مسیر<select id="route"></select></label><label>تن در هر کانتینر<input id="tons" inputmode="decimal"></label><label>تعداد کانتینر<input id="cnt" inputmode="decimal"></label>
+<label>هزینه مبدأ (٪ کالا)<input id="opct" inputmode="decimal"></label><label>هزینه مبدأ (دلار/کانتینر)<input id="ofix" inputmode="decimal"></label></div>
+<div class="wb" id="rwarn" hidden></div>
+<div class="cs" id="costs"></div>
+<h2 style="margin-top:16px">نتیجه هر منبع (زردچوبه و فلفل سیاه)</h2>
+<div class="tw"><table><thead><tr><th>ادویه</th><th>منبع</th><th>نوع</th><th>بازار</th><th>قیمت مبدأ تومان/کیلو</th><th>بهای تمام‌شده تومان/کیلو</th><th>کل سفارش (تومان)</th></tr></thead><tbody id="lrows"></tbody></table></div>
+<p class="warn">فرمول همان بازار بان: کالا (دلار×نرخ) + هزینه مبدأ، سپس هزینه‌های درصدی از آن مبلغ و هزینه‌های ثابت به‌ازای کانتینر. دلار/کانتینر با نرخ دلار بالا به تومان تبدیل می‌شود.</p></div>
+<p class="warn">«مبدأ» = قیمت بازار عمده در کشور تولیدکننده؛ «آتی» = قرارداد بورس NCDEX؛ «صادراتی» = قیمت FOB-style گزارش IPC. این سه عدد یکسان نیستند و میانگین‌گیری نمی‌شوند. هیچ‌کدام قیمت CIF ایران نیست: حمل، بیمه، گمرک و ترخیص جداست و باید از صادرکننده/حمل‌کننده استعلام شود.</p>
+</main>
+<script>
+const URL_DATA=new URLSearchParams(location.search).get('data')||'https://raw.githubusercontent.com/alirezahasheminezhad/Bazaarban-Pro/data/site.json';
+const KIND={origin:'مبدأ',futures:'آتی',export:'صادراتی',offer:'آگهی'};const fa=n=>n==null?'—':Number(n).toLocaleString('fa-IR');
+let D=null,cur='all';
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function draw(){
+  document.getElementById('rate').textContent=fa(D.rate);
+  const names={usd:'دلار',usdt:'تتر',aed:'درهم',btc:'بیت‌کوین'};
+  document.getElementById('parts').innerHTML=Object.entries(D.rate_parts).filter(([,v])=>v).map(([k,v])=>`<span class="${D.rate_dropped.includes(k)?'x':''}">${names[k]||k}: ${fa(v)}</span>`).join(' · ');
+  const age=Math.round((Date.now()-Date.parse(D.updated))/60000);
+  document.getElementById('upd').innerHTML=`<span class="${age>60?'stale':''}">به‌روزرسانی ${fa(age)} دقیقه پیش</span>`;
+  const spices=['all',...new Set(D.rows.map(r=>r.spice))];
+  document.getElementById('tabs').innerHTML=spices.map(s=>`<button aria-pressed="${s===cur}" data-s="${esc(s)}">${s==='all'?'همه':esc(s)}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.s;draw()});
+  const rows=D.rows.filter(r=>cur==='all'||r.spice===cur).sort((a,b)=>a.spice.localeCompare(b.spice,'fa')||a.usd_ton-b.usd_ton);
+  document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td>${esc(r.spice)}</td><td>${esc(r.source)}</td><td><span class="k" title="${esc(r.note)}">${KIND[r.kind]}</span></td><td>${esc(r.market)}</td><td class="num">${fa(r.usd_ton)}</td><td class="num">${fa(r.toman_kg)}</td><td class="num">${esc(r.date)}</td></tr>`).join('')||'<tr><td colspan="7">داده‌ای نیست</td></tr>';
+  document.getElementById('native').innerHTML=D.native.map(r=>`<tr><td>${esc(r.spice)}</td><td>${esc(r.source)}</td><td>${esc(r.market)}</td><td>${esc(r.price)}</td><td class="num">${esc(r.date)}</td></tr>`).join('')||'<tr><td colspan="5">—</td></tr>';
+}
+let inited=false;
+const LS=['turmeric','pepper'];const SP=['زردچوبه','فلفل سیاه'];
+function landedModel(priceUsdTon,rate,L,r,p){const wt=p.tons*p.cnt,goods=priceUsdTon*wt,extra=goods*p.opct/100+p.ofix*p.cnt,origin=goods+extra,base=origin*rate;
+ let tot=base;(L.routes[r].costs).forEach((c,i)=>{const v=(p.cv[i]??c.v);const k=c.usd?rate:1;tot+=c.t==='pct'?base*v/100:c.t==='cont'?v*k*p.cnt:c.t==='ton'?v*k*wt:v*k});
+ return{wt,base,total:tot,perKg:wt?tot/wt/1000:0,originKg:wt?base/wt/1000:0}}
+const num=v=>parseFloat(String(v).replace(/[,\u066c]/g,''))||0;
+function initLanded(){const L=D.landed;if(!L||!D.rate)return;document.getElementById('lc').hidden=false;
+ document.getElementById('lnote').textContent=L.note;const rs=document.getElementById('route');
+ rs.innerHTML=Object.entries(L.routes).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
+ tons.value=L.tons;cnt.value=L.cnt;opct.value=L.origin.pct;ofix.value=L.origin.fix_usd;
+ [rs,tons,cnt,opct,ofix].forEach(e=>e.oninput=()=>{if(e===rs)drawCosts();drawLanded()});drawCosts();drawLanded()}
+function drawCosts(){const L=D.landed,r=route.value,R=L.routes[r];const w=document.getElementById('rwarn');w.hidden=!R.warn;w.textContent=R.warn||'';
+ document.getElementById('costs').innerHTML=R.costs.map((c,i)=>`<span>${esc(c.n)}</span><span><input data-i="${i}" inputmode="decimal" value="${c.v}"> <span class="u">${c.t==='pct'?'٪ از مبلغ':c.usd?'دلار':'تومان'}${c.t==='cont'?' / کانتینر':''}</span></span>`).join('');
+ document.querySelectorAll('#costs input').forEach(e=>e.oninput=drawLanded)}
+function drawLanded(){const L=D.landed,r=route.value;const cv=[...document.querySelectorAll('#costs input')].map(e=>num(e.value));
+ const p={tons:num(tons.value),cnt:num(cnt.value),opct:num(opct.value),ofix:num(ofix.value),cv};
+ const rows=D.rows.filter(x=>SP.some(s=>x.spice.startsWith(s))).sort((a,b)=>a.spice.localeCompare(b.spice,'fa')||a.usd_ton-b.usd_ton);
+ document.getElementById('lrows').innerHTML=rows.map(x=>{const m=landedModel(x.usd_ton,D.rate,L,r,p);return `<tr><td>${esc(x.spice)}</td><td>${esc(x.source)}</td><td><span class="k">${KIND[x.kind]}</span></td><td>${esc(x.market)}</td><td class="num">${fa(Math.round(m.originKg))}</td><td class="num"><b>${fa(Math.round(m.perKg))}</b></td><td class="num">${fa(Math.round(m.total))}</td></tr>`}).join('')||'<tr><td colspan="7">داده‌ای نیست</td></tr>'}
+async function load(){try{const r=await fetch(URL_DATA+'?_='+Date.now(),{cache:'no-store'});D=await r.json();draw();if(!inited){inited=true;initLanded()}else drawLanded()}catch(e){document.getElementById('upd').textContent='خطا در دریافت داده'}}
+load();setInterval(load,300000);
+</script>
+</body></html>
