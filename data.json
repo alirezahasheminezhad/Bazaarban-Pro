@@ -1,0 +1,596 @@
+{
+  "usd_per_ton": 2375.41,
+  "pepper_usd_per_ton": 7990.986,
+  "usd_toman": 295500,
+  "source_price": "NCDEX official live futures quotes",
+  "turmeric_source_price_value": 22250.0,
+  "turmeric_source_price_unit": "INR per 100 kg",
+  "turmeric_contract": "Turmeric (Farmer Polished) | 16-Apr-2027 | 21,954.00 | 21840 22250 22250 | 22,076.00 | 174.00 | 0.79 | 22,097.20 | 22,197.15 | Jan 01 2027 | 03:14 PM | 22,200.00 | 22,240.00 | 15,315 | ",
+  "pepper_source_price_value": 748.5,
+  "pepper_source_price_unit": "INR per kg",
+  "pepper_contract": "Pepper | 20-Jan-2027 | 749.30 | 745 748.5 750 | 748.90 | -0.40 | -0.05 | 748.01 | 761.30 | Jan 01 2027 | 03:33 PM | 747.50 | 749.50 | 112 | ",
+  "inr_to_usd": 0.010676,
+  "updated": "2027-01-02T16:17:01Z",
+  "status": "ok",
+  "history": [
+    {
+      "t": "2027-01-01T21:14:58Z",
+      "p": 2376.5225,
+      "b": 7994.7285,
+      "r": 299699.4105975263,
+      "ra": 295540
+    },
+    {
+      "t": "2027-01-02T09:08:51Z",
+      "p": 2375.41,
+      "b": 7990.986,
+      "r": 293928.26383018907,
+      "ra": 295584
+    },
+    {
+      "t": "2027-01-02T16:17:01Z",
+      "p": 2375.41,
+      "b": 7990.986,
+      "r": 294893.0258743068,
+      "ra": 295500
+    }
+  ],
+  "fx_health": {
+    "usd|guardnet.qzz.io": {
+      "worked": false,
+      "fails": 61
+    },
+    "usd|hamedsaghafi.com": {
+      "worked": true,
+      "fails": 2
+    },
+    "usd|nabzesh.ir": {
+      "worked": true,
+      "fails": 29
+    },
+    "usd|ok-ex.io": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|kifpool.me": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|tgju.org": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|alanchand.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|bitpin.ir": {
+      "worked": false,
+      "fails": 61
+    },
+    "usd|tabdeal.org": {
+      "worked": false,
+      "fails": 61
+    },
+    "usd|arzdigital.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|pishkhanak.com": {
+      "worked": true,
+      "fails": 3
+    },
+    "usd|yekrial.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|rialxe.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "usd|arzesh.app": {
+      "worked": true,
+      "fails": 0
+    },
+    "usdt|wallex.ir": {
+      "worked": true,
+      "fails": 2
+    },
+    "usdt|exir.io": {
+      "worked": true,
+      "fails": 1
+    },
+    "usdt|tabdeal.org": {
+      "worked": true,
+      "fails": 1
+    },
+    "usdt|ompfinex.com": {
+      "worked": true,
+      "fails": 10
+    },
+    "usdt|ramzinex.com": {
+      "worked": false,
+      "fails": 61
+    },
+    "usdt|bitpin.ir": {
+      "worked": true,
+      "fails": 29
+    },
+    "usdt|nobitex.ir": {
+      "worked": true,
+      "fails": 0
+    },
+    "usdt|ok-ex.io": {
+      "worked": true,
+      "fails": 0
+    },
+    "usdt|guardnet.qzz.io": {
+      "worked": false,
+      "fails": 61
+    },
+    "usdt|hamedsaghafi.com": {
+      "worked": true,
+      "fails": 2
+    },
+    "usdt|t.me/tetherpriceFa": {
+      "worked": true,
+      "fails": 0
+    },
+    "usdt|nabzesh.ir": {
+      "worked": true,
+      "fails": 1
+    },
+    "usdt|arzdigital.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "usdt|kifpool.me": {
+      "worked": true,
+      "fails": 0
+    },
+    "usdt|pishkhanak.com": {
+      "worked": false,
+      "fails": 61
+    },
+    "aed|guardnet.qzz.io": {
+      "worked": false,
+      "fails": 61
+    },
+    "aed|hamedsaghafi.com": {
+      "worked": true,
+      "fails": 2
+    },
+    "aed|nabzesh.ir": {
+      "worked": true,
+      "fails": 29
+    },
+    "aed|ok-ex.io": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|kifpool.me": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|tgju.org": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|alanchand.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|bitpin.ir": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|tabdeal.org": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|arzdigital.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|yekrial.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|rialxe.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "aed|arzesh.app": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|wallex.ir": {
+      "worked": true,
+      "fails": 2
+    },
+    "btc|exir.io": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|tabdeal.org": {
+      "worked": true,
+      "fails": 1
+    },
+    "btc|ompfinex.com": {
+      "worked": true,
+      "fails": 3
+    },
+    "btc|ramzinex.com": {
+      "worked": false,
+      "fails": 61
+    },
+    "btc|bitpin.ir": {
+      "worked": true,
+      "fails": 29
+    },
+    "btc|nobitex.ir": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|coinbase.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|kraken.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|bitstamp.net": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|gemini.com": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|nobitex.ir (تتری)": {
+      "worked": true,
+      "fails": 0
+    },
+    "btc|sarafi.af": {
+      "worked": true,
+      "fails": 0
+    },
+    "_crash": {
+      "worked": true,
+      "fails": 0
+    },
+    "world|ipc": {
+      "worked": true,
+      "fails": 0
+    },
+    "world|spices_board": {
+      "worked": true,
+      "fails": 0
+    },
+    "world|spices_weekly": {
+      "worked": true,
+      "fails": 0
+    },
+    "world|arm_pk": {
+      "worked": true,
+      "fails": 0
+    },
+    "world|govi": {
+      "worked": true,
+      "fails": 0
+    },
+    "world|agmarknet": {
+      "worked": false,
+      "fails": 61
+    },
+    "world|offers": {
+      "worked": true,
+      "fails": 0
+    }
+  },
+  "fx": {
+    "updated": "2027-01-02T16:21:54Z",
+    "items": [
+      {
+        "id": "usd",
+        "name": "دلار آمریکا",
+        "avg": 294296,
+        "conf": 88,
+        "n": 8,
+        "k": 7,
+        "sources": [
+          {
+            "s": "ok-ex.io",
+            "v": 293000,
+            "ok": true
+          },
+          {
+            "s": "kifpool.me",
+            "v": 311900,
+            "ok": false
+          },
+          {
+            "s": "tgju.org",
+            "v": 292000,
+            "ok": true
+          },
+          {
+            "s": "alanchand.com",
+            "v": 296200,
+            "ok": true
+          },
+          {
+            "s": "arzdigital.com",
+            "v": 295500,
+            "ok": true
+          },
+          {
+            "s": "yekrial.com",
+            "v": 296000,
+            "ok": true
+          },
+          {
+            "s": "rialxe.com",
+            "v": 294725,
+            "ok": true
+          },
+          {
+            "s": "arzesh.app",
+            "v": 292650,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "usdt",
+        "name": "تتر (USDT)",
+        "avg": 294990,
+        "conf": 100,
+        "n": 5,
+        "k": 5,
+        "sources": [
+          {
+            "s": "arzdigital.com",
+            "v": 294181,
+            "ok": true
+          },
+          {
+            "s": "kifpool.me",
+            "v": 296205,
+            "ok": true
+          },
+          {
+            "s": "nobitex.ir",
+            "v": 294960,
+            "ok": true
+          },
+          {
+            "s": "ok-ex.io",
+            "v": 294640,
+            "ok": true
+          },
+          {
+            "s": "t.me/tetherpriceFa",
+            "v": 294962,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "aed",
+        "name": "درهم امارات",
+        "avg": 80603,
+        "conf": 100,
+        "n": 10,
+        "k": 10,
+        "sources": [
+          {
+            "s": "ok-ex.io",
+            "v": 80593,
+            "ok": true
+          },
+          {
+            "s": "kifpool.me",
+            "v": 80550,
+            "ok": true
+          },
+          {
+            "s": "tgju.org",
+            "v": 80592,
+            "ok": true
+          },
+          {
+            "s": "alanchand.com",
+            "v": 80650,
+            "ok": true
+          },
+          {
+            "s": "bitpin.ir",
+            "v": 80589,
+            "ok": true
+          },
+          {
+            "s": "tabdeal.org",
+            "v": 80650,
+            "ok": true
+          },
+          {
+            "s": "arzdigital.com",
+            "v": 80958,
+            "ok": true
+          },
+          {
+            "s": "yekrial.com",
+            "v": 80600,
+            "ok": true
+          },
+          {
+            "s": "rialxe.com",
+            "v": 80245,
+            "ok": true
+          },
+          {
+            "s": "arzesh.app",
+            "v": 80600,
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "btc": {
+      "toman": [
+        {
+          "s": "exir.io",
+          "v": 13718950000.0
+        },
+        {
+          "s": "nobitex.ir",
+          "v": 13800000006.0
+        }
+      ],
+      "usd": [
+        {
+          "s": "coinbase.com",
+          "v": 46742.06
+        },
+        {
+          "s": "kraken.com",
+          "v": 46741.6
+        },
+        {
+          "s": "bitstamp.net",
+          "v": 46746.98
+        },
+        {
+          "s": "gemini.com",
+          "v": 46760.0
+        },
+        {
+          "s": "nobitex.ir (تتری)",
+          "v": 46717.7910612
+        },
+        {
+          "s": "sarafi.af",
+          "v": 46837.0
+        }
+      ]
+    }
+  },
+  "world": {
+    "updated": "2027-01-02T16:22:03Z",
+    "spices_board": {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "spice": "فلفل سیاه",
+          "market": "Cochin",
+          "market_fa": "کوچین",
+          "grade": "Garbled",
+          "grade_fa": "پاک‌شده (گاربلد)",
+          "source": "IPSTA",
+          "inr_kg": 760.0,
+          "usd_ton": 8113.8
+        },
+        {
+          "spice": "فلفل سیاه",
+          "market": "Cochin",
+          "market_fa": "کوچین",
+          "grade": "Ungarbled",
+          "grade_fa": "پاک‌نشده (آن‌گاربلد)",
+          "source": "IPSTA",
+          "inr_kg": 740.0,
+          "usd_ton": 7900.2
+        }
+      ]
+    },
+    "arm_pk": {
+      "date": "2027-01-02",
+      "items": [
+        {
+          "commodity": "فلفل قرمز خشک (کامل)",
+          "market": "Rawalpindi",
+          "market_fa": "راولپندی",
+          "date": "2027-01-02",
+          "kg_min": 350.0,
+          "kg_max": 575.0,
+          "outlier": false
+        },
+        {
+          "commodity": "فلفل قرمز خشک (کامل)",
+          "market": "Multan",
+          "market_fa": "مولتان",
+          "date": "2026-12-30",
+          "kg_min": 325.0,
+          "kg_max": 350.0,
+          "outlier": false
+        }
+      ]
+    },
+    "govi": {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "spice": "فلفل قرمز خشک (وارداتی)",
+          "name": "Dried Chillies (Imported)",
+          "lkr_kg": 2325,
+          "min": 2200,
+          "max": 2450,
+          "prev": 2575,
+          "market": "Pettah",
+          "market_fa": "پتاه",
+          "date": "2026-12-31"
+        },
+        {
+          "spice": "زنجبیل",
+          "name": "Ginger",
+          "lkr_kg": 355,
+          "min": 350,
+          "max": 360,
+          "prev": 300,
+          "market": "Dambulla",
+          "market_fa": "دامبولا",
+          "date": "2027-01-01"
+        },
+        {
+          "spice": "زردچوبه",
+          "name": "Turmeric",
+          "lkr_kg": 210,
+          "min": 200,
+          "max": 220,
+          "prev": 275,
+          "market": "Dambulla",
+          "market_fa": "دامبولا",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    "offers": {
+      "date": "2027-01-02",
+      "items": [
+        {
+          "key": "turmeric",
+          "spice": "زردچوبه",
+          "source": "ExportersIndia",
+          "n": 61,
+          "median": 187.5,
+          "p25": 155.0,
+          "p75": 225.0,
+          "usd_ton_median": 2001.8,
+          "usd_ton_p25": 1654.8
+        },
+        {
+          "key": "pepper",
+          "spice": "فلفل سیاه",
+          "source": "ExportersIndia",
+          "n": 43,
+          "median": 700.0,
+          "p25": 600.0,
+          "p75": 795.0,
+          "usd_ton_median": 7473.2,
+          "usd_ton_p25": 6405.6
+        }
+      ]
+    }
+  }
+}
